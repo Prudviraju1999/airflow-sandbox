@@ -1,8 +1,10 @@
 .venv/
 __pycache__/
 *.pyc
+.env
 logs/
 plugins/
 airflow-sandbox-*.db
 .dlt/
 pip-wheel-metadata/
+dbt_project/target/
