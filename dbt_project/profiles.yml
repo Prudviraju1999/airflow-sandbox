@@ -1,0 +1,13 @@
+default:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: postgres
+      user: airflow
+      password: airflow_password
+      port: 5432
+      dbname: airflow_metadata
+      schema: analytics_marts
+      threads: 1
+      keepalives_idle: 0

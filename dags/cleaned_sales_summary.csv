@@ -1,0 +1,7 @@
+order_id,product,price,quantity,status,total_revenue,processed_at
+101,Laptop,1200,1,completed,1200,2026-07-18 12:21:49.412188
+102,Mouse,30,3,completed,90,2026-07-18 12:21:49.412188
+104,Monitor,300,2,completed,600,2026-07-18 12:21:49.412188
+105,Headphones,150,2,completed,300,2026-07-18 12:21:49.412188
+106,Tablet,1000,5,completed,5000,2026-07-18 12:21:49.412188
+107,Pen,80,4,completed,320,2026-07-18 12:21:49.412188
