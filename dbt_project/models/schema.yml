@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: staging_users
+    description: "Normalized user records staged from the raw API payload, with business-friendly fields for downstream analytics."
+    columns:
+      - name: user_id
+        data_tests:
+          - not_null
+          - unique
+      - name: email
+        data_tests:
+          - not_null
+          - unique
+      - name: gender
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["male", "female", "non-binary", "genderfluid", "agender"]
+      - name: birth_date
+        data_tests:
+          - not_null
+
+  - name: dim_users
+    description: "Conformed user dimension representing the customer record at the point of ingestion."
+    columns:
+      - name: user_key
+        data_tests:
+          - not_null
+          - unique
+      - name: email
+        data_tests:
+          - not_null
+          - unique
+      - name: full_name
+        data_tests:
+          - not_null
+
+  - name: dim_company
+    description: "Company dimension used to normalize organization data into a single analytical grain."
+    columns:
+      - name: company_key
+        data_tests:
+          - not_null
+          - unique
+      - name: company_name
+        data_tests:
+          - not_null
+      - name: company_department
+        data_tests:
+          - not_null
+      - name: company_title
+        data_tests:
+          - not_null
+
+  - name: dim_location
+    description: "Location dimension for home address and geography normalization."
+    columns:
+      - name: location_key
+        data_tests:
+          - not_null
+          - unique
+      - name: home_city
+        data_tests:
+          - not_null
+      - name: home_country
+        data_tests:
+          - not_null
+
+  - name: fact_user_profile_summary
+    description: "Star-schema fact table linking users, company context, and home geography into a profile summary grain."
+    columns:
+      - name: user_key
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              to: ref('dim_users')
+              field: user_key
+      - name: company_key
+        data_tests:
+          - relationships:
+              to: ref('dim_company')
+              field: company_key
+      - name: location_key
+        data_tests:
+          - relationships:
+              to: ref('dim_location')
+              field: location_key
